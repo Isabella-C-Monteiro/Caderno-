@@ -21,9 +21,8 @@ Aplicação web desenvolvida com HTML, CSS e JavaScript puro para organização 
 ## Como executar localmente
 
 1. Clone este repositório:
-   ```bash
-   git clone https://isabella-c-monteiro.github.io/Caderno-/?utm_source=chatgpt.com
-   ```
+  [Acessar o Caderno](https://isabella-c-monteiro.github.io/Caderno-/)
+  
 2. Abra a pasta no VS Code e inicie o `index.html` no navegador (ou utilize a extensão **Live Server**).
 
 ## Decisões técnicas
