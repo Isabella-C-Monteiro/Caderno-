@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Caderno — organizador pessoal de tarefas com filtros por prazo, prioridade e categorias.">
+  <meta name="theme-color" content="#f6f5f2">
+  <title>Caderno — Organização de tarefas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Caderno página inicial">
+        <span class="brand-mark">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12.5 9.2 16.7 19.5 6.5"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <strong>Caderno</strong>
+          <span>rotina &amp; foco</span>
+        </div>
+      </a>
+
+      <div class="sidebar-label">VISÃO GERAL</div>
+      <nav class="main-nav" aria-label="Navegação principal">
+        <button class="nav-item active" data-view="all">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          Todas as tarefas
+          <span class="nav-count" id="allCount">0</span>
+        </button>
+        <button class="nav-item" data-view="today">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Para hoje
+          <span class="nav-count" id="todayCount">0</span>
+        </button>
+        <button class="nav-item" data-view="upcoming">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Próximas
+        </button>
+        <button class="nav-item" data-view="completed">
+          <svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+          Concluídas
+        </button>
+      </nav>
+
+      <div class="sidebar-label category-label">
+        CATEGORIAS
+        <button class="tiny-add" id="addCategoryBtn" aria-label="Nova categoria" title="Nova categoria">+</button>
+      </div>
+      <div class="category-list" id="categoryList"></div>
+
+      <div class="sidebar-bottom">
+        <div class="sidebar-note">
+          <strong>Armazenamento local</strong>
+          <p>Suas tarefas e categorias ficam salvas automaticamente neste navegador.</p>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Abrir menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="breadcrumb">Painel <span>/</span> <strong id="breadcrumbTitle">Todas as tarefas</strong></div>
+        <div class="topbar-right">
+          <span class="date-chip" id="todayDate"></span>
+        </div>
+      </header>
+
+      <section class="page-content">
+        <div class="welcome-row">
+          <div>
+            <h1 id="pageTitle">Todas as tarefas</h1>
+            <p class="page-subtitle" id="pageSubtitle">Acompanhe prazos, prioridades e o andamento das suas atividades.</p>
+          </div>
+          <button class="primary-btn" id="newTaskBtn">
+            <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+            Nova tarefa
+          </button>
+        </div>
+
+        <section class="stats-grid" aria-label="Resumo das tarefas">
+          <article class="stat-card">
+            <div class="stat-top"><span>Total cadastrado</span></div>
+            <div class="stat-value" id="totalStat">0</div>
+            <div class="stat-foot">Tarefas registradas</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Pendentes</span></div>
+            <div class="stat-value" id="pendingStat">0</div>
+            <div class="stat-foot">Aguardando conclusão</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-top"><span>Concluídas</span></div>
+            <div class="stat-value" id="completedStat">0</div>
+            <div class="stat-foot">Finalizadas</div>
+          </article>
+          <article class="stat-card progress-card">
+            <div class="stat-top"><span>Taxa de conclusão</span></div>
+            <div class="progress-line">
+              <strong id="progressStat">0%</strong>
+              <span id="progressCaption">Nenhuma tarefa ainda</span>
+            </div>
+            <div class="progress-track"><span id="progressBar"></span></div>
+          </article>
+        </section>
+
+        <section class="tasks-panel">
+          <div class="panel-heading">
+            <div>
+              <h2 id="listHeading">Lista de atividades</h2>
+              <p id="listDescription">Filtre por status ou busque por palavra-chave.</p>
+            </div>
+            <div class="view-actions">
+              <label class="search-box">
+                <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                <input id="searchInput" type="search" placeholder="Buscar tarefa..." aria-label="Buscar tarefa">
+              </label>
+              <select id="sortSelect" aria-label="Ordenar tarefas">
+                <option value="created">Mais recentes</option>
+                <option value="due">Prazo de entrega</option>
+                <option value="priority">Maior prioridade</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <button class="filter-chip selected" data-filter="all">Todas</button>
+            <button class="filter-chip" data-filter="pending">Pendentes</button>
+            <button class="filter-chip" data-filter="completed">Concluídas</button>
+            <span class="results-count" id="resultsCount">0 tarefas</span>
+          </div>
+
+          <div class="task-list" id="taskList" aria-live="polite"></div>
+
+          <div class="empty-state" id="emptyState">
+            <h3>Nenhuma tarefa encontrada</h3>
+            <p>Adicione uma nova tarefa ou ajuste os filtros selecionados.</p>
+            <button class="secondary-btn" id="emptyNewTaskBtn">+ Adicionar tarefa</button>
+          </div>
+        </section>
+
+        <footer class="app-footer">
+          <span>Caderno — Gerenciador de Tarefas</span>
+          <span>HTML · CSS · JavaScript</span>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="taskModal" aria-hidden="true">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+      <div class="modal-header">
+        <h2 id="modalTitle">Nova tarefa</h2>
+        <button class="icon-button" id="closeModal" aria-label="Fechar">×</button>
+      </div>
+      <form id="taskForm">
+        <input type="hidden" id="taskId">
+        <label class="field-label" for="taskTitle">Título da tarefa</label>
+        <input class="text-field" id="taskTitle" maxlength="90" placeholder="Ex.: Revisar consultas SQL" required>
+
+        <label class="field-label" for="taskDescription">Observações <span>(opcional)</span></label>
+        <textarea class="text-field textarea" id="taskDescription" maxlength="240" rows="3" placeholder="Detalhes adicionais..."></textarea>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="taskCategory">Categoria</label>
+            <select class="text-field" id="taskCategory"></select>
+          </div>
+          <div>
+            <label class="field-label" for="taskPriority">Prioridade</label>
+            <select class="text-field" id="taskPriority">
+              <option value="medium">Média</option>
+              <option value="high">Alta</option>
+              <option value="low">Baixa</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="field-label" for="taskDue">Data de entrega <span>(opcional)</span></label>
+        <input class="text-field" id="taskDue" type="date">
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn" id="cancelModal">Cancelar</button>
+          <button type="submit" class="primary-btn" id="saveTaskBtn">Salvar tarefa</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
